@@ -5,6 +5,7 @@ version = "0.0.30"
 edition = "2024"
 authors = ["Andrew Pennebaker <n4jm4@pm.me>"]
 license = "0BSD"
+homepage = "https://mcandre.github.io/tinyrick/"
 repository = "https://github.com/mcandre/tinyrick"
 documentation = "https://docs.rs/tinyrick/"
 exclude = [

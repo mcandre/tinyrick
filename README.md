@@ -22,6 +22,7 @@ For details on building from source, see [DEVELOPMENT](DEVELOPMENT.md).
 
 Prior art, personal plugs, and tools for developing portable applications (including non-Rust projects)!
 
+* Granddaddy [make](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/make.html)
 * [Gradle](https://gradle.org/) - JVM build system
 * [Rake](https://ruby.github.io/rake/) - Ruby task runner
 * [Rebar3](https://www.rebar3.org/) - Erlang task runner
@@ -29,7 +30,6 @@ Prior art, personal plugs, and tools for developing portable applications (inclu
 * [invoke](https://pypi.org/project/invoke/) - Python task runner
 * [lake](https://luarocks.org/modules/steved/lake) - Lua task runner
 * [mage](https://magefile.org/) - Go task runner
-* POSIX [make](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/make.html) standard
 * [mcandre/booty](https://github.com/mcandre/booty) - JS task runner pattern
 
-🛸
+🦠
