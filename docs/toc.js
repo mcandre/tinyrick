@@ -42,9 +42,13 @@ $(function () {
     // Close when tapping a TOC link on mobile
     $toc.on('click', 'a', hideMobileSidebar);
 
-    // Close when tapping outside the sidebar or toggle button.
+    // Close when tapping outside the sidebar, toggle button, or hyperlinks inside .page-main.
     document.addEventListener('click', (event) => {
         if (!sidebarEl.classList.contains('show')) {
+            return;
+        }
+
+        if (event.target.closest('.page-main a')) {
             return;
         }
 
