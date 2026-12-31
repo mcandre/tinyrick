@@ -1,12 +1,11 @@
 //! CLI tinyrick tool
 
-extern crate die;
 extern crate getopts;
 extern crate tinyrick;
 
-use die::{Die, die};
 use std::env;
 use std::path;
+use tinyrick::{Die, die};
 
 /// Show version information
 pub fn banner() {
@@ -15,7 +14,7 @@ pub fn banner() {
 
 /// CLI entrypoint
 fn main() {
-    let brief: String = format!("Usage: {} [options]", env!("CARGO_PKG_NAME"));
+    let brief: String = format!("Usage: {} [OPTIONS]", env!("CARGO_PKG_NAME"));
 
     let mut opts: getopts::Options = getopts::Options::new();
     opts.optflag("l", "list", "list available tasks");

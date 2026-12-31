@@ -1,0 +1,161 @@
+.Dd December 31, 2026
+.Dt TINYRICK 1
+.Os
+.Sh NAME
+.Nm tinyrick
+.Nd Rust task runner
+.Sh SYNOPSIS
+.Nm
+[OPTIONS] [<task> [<task> [...]]]
+.Sh DESCRIPTION
+.Nm
+runs Rust project dev tasks.
+.Sh OPTIONS
+.Fl b -banner Ar <dir>
+.Pp
+Nest artifacts with a futher subdirectory
+.Ar <dir>
+label.
+.Pp
+.Fl h -help
+.Pp
+Show usage menu.
+.Pp
+.Fl l -list
+.Pp
+List available tasks.
+.Pp
+.Fl v -version
+.Pp
+Show version banner.
+.Sh FILES
+.Ar tinyrick.rs
+.Pp
+Task manifest.
+.Sh ENVIRONMENT
+.Ar VERBOSE
+.Pp
+When present, enable additional logging.
+.Sh EXAMPLES
+.Nm
+implements tasks as ordinary
+.Lk https://rust-lang.org/ "Rust"
+functions.
+.Ss primal-scream.rs
+.Bd -literal
+fn main() {
+    println!("aAaAAAAAaaaaaAaaaaaa!");
+}
+.Ed
+.Ss tinyrick.rs
+.Bd -literal
+use tinyrick::*;
+
+#[default_task]
+fn install() {
+    deps!(test);
+    exec!("cargo", "install", "--force", "--path", ".");
+}
+
+#[task]
+fn test() {
+    exec!("cargo", "test");
+}
+
+fn main() {
+    run()
+}
+.Ed
+.Pp
+.Ss Cargo.toml
+.Bd -literal
+[package]
+name = "primal-scream"
+edition = "2024"
+exclude = [ "tinyrick.rs" ]
+
+[dependencies]
+ctor = { version = "0.6.2", optional = true }
+tinyrick = { version = "0.0.31", optional = true }
+tinyrick_macros = { version = "0.0.6", optional = true }
+tinyrick_models = { version = "0.0.3", optional = true }
+
+[features]
+letmeout = [
+    "ctor",
+    "tinyrick",
+    "tinyrick_macros",
+    "tinyrick_models",
+]
+
+[[bin]]
+name = "primal-scream"
+path = "src/primal-scream.rs"
+
+[[bin]]
+name = "tinyrick"
+path = "tinyrick.rs"
+required-features = ["letmeout"]
+.Ed
+.Pp
+.Ss Run
+.Pp
+.Bd -literal
+% tinyrick
+
+% VERBOSE=1 tinyrick
+info: running command: cargo build --quiet --bin tinyrick --features letmeout
+info: running command: target/debug/tinyrick
+info: running command: cargo test
+info: running command: cargo install --force --path .
+
+% tinyrick install test
+
+% tinyrick -l
+Default Task: install
+
+Tasks:
+ * install
+ * test
+
+% primal-scream
+aAaAAAAAaaaaaAaaaaaa!
+.Ed
+.Ss Debrief
+.Bl -bullet
+.It
+We declare a default task
+.Ar install
+that depends on another task
+.Ar test
+\&.
+.It
+We register tinyrick resources with cargo.
+.It
+We run the default task implicitly with
+.Nm
+\&.
+.It
+We run tasks explicitly by name.
+.It
+We list available tasks.
+.It
+We scream!
+.Sh EXIT STATUS
+.Xr style(9)
+.Sh BUGS
+.Lk https://github.com/mcandre/tinyrick/issues "GitHub Issues"
+.Sh AUTHORS
+Andrew Pennebaker <n4jm4@pm.me>
+.Sh WWW
+.Lk https://mcandre.github.io/tinyrick/ "Homepage"
+.Pp
+.Lk https://crates.io/crates/tinyrick "Crate"
+.Pp
+.Lk https://docs.rs/tinyrick/latest/tinyrick/ "API Docs"
+.Pp
+.Lk https://crates.io/crates/tinyrick_extras "tinyrick_extras"
+.Sh SEE ALSO
+.Xr cargo 1 ,
+.Xr make 1 ,
+.Xr rustc 1

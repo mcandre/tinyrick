@@ -12,7 +12,7 @@
 [package]
 edition = "2024"
 name = "tinyrick_macros"
-version = "0.0.4"
+version = "0.0.6"
 authors = ["Andrew Pennebaker <n4jm4@pm.me>"]
 build = false
 exclude = [
@@ -44,16 +44,16 @@ name = "test"
 path = "tests/test.rs"
 
 [dependencies.ctor]
-version = "0.6.2"
+version = "1.0.13"
 
 [dependencies.proc-macro2]
-version = "1.0.103"
+version = "1.0.107"
 
 [dependencies.quote]
 version = "1.0.42"
 
 [dependencies.syn]
-version = "2.0.111"
+version = "3.0.3"
 features = ["full"]
 
 [dependencies.tinyrick_models]

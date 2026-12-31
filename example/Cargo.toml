@@ -1,19 +1,12 @@
 [package]
-name = "arithmancy"
-description = "an *advanced* mathematical compilation"
-version = "0.0.1"
+name = "primal-scream"
 edition = "2024"
-authors = ["Andrew Pennebaker <n4jm4@pm.me>"]
-license = "BSD-2-Clause"
-exclude = [
-    "tinyrick.rs",
-]
+exclude = [ "tinyrick.rs" ]
 
 [dependencies]
 ctor = { version = "0.6.2", optional = true }
-die = "0.2.0"
-getopts = "0.2.21"
-tinyrick = { version = "0.0.30", optional = true }
+tinyrick = { version = "0.0.31", optional = true }
+# tinyrick = { path = "..", optional = true }
 tinyrick_macros = { version = "0.0.6", optional = true }
 tinyrick_models = { version = "0.0.3", optional = true }
 
@@ -25,12 +18,9 @@ letmeout = [
     "tinyrick_models",
 ]
 
-[lib]
-path = "src/lib/arithmancy.rs"
-
 [[bin]]
-name = "add_two"
-path = "src/bin/add_two.rs"
+name = "primal-scream"
+path = "src/primal-scream.rs"
 
 [[bin]]
 name = "tinyrick"

@@ -7,7 +7,6 @@ extern crate tinyrick_macros;
 extern crate tinyrick_models;
 
 pub use ctor::ctor;
-pub use die::die;
 pub use tinyrick_macros::{default_task, task};
 pub use tinyrick_models::{DEFAULT_TASK, DEPENDENCY_CACHE, TASKS};
 
@@ -25,6 +24,86 @@ fn test_feature_nonblank() {
 /// Environment name controlling verbosity
 pub static VERBOSE_ENVIRONMENT_NAME: &str = "VERBOSE";
 
+/// Trait for exiting the process on a value or unwrapping a Result.
+pub trait Die<T = ()> {
+    fn die(self, msg: &str) -> T;
+
+    #[doc(hidden)]
+    fn die_exit(self) -> !
+    where
+        Self: Sized,
+    {
+        process::exit(1);
+    }
+}
+
+impl Die<()> for i32 {
+    fn die(self, _msg: &str) {
+        process::exit(self);
+    }
+
+    fn die_exit(self) -> ! {
+        process::exit(self);
+    }
+}
+
+impl Die<()> for &str {
+    fn die(self, _msg: &str) {
+        eprintln!("{}", self);
+        process::exit(1);
+    }
+
+    fn die_exit(self) -> ! {
+        eprintln!("{}", self);
+        process::exit(1);
+    }
+}
+
+impl Die<()> for String {
+    fn die(self, _msg: &str) {
+        eprintln!("{}", self);
+        process::exit(1);
+    }
+
+    fn die_exit(self) -> ! {
+        eprintln!("{}", self);
+        process::exit(1);
+    }
+}
+
+impl<T, E> Die<T> for Result<T, E> {
+    fn die(self, msg: &str) -> T {
+        match self {
+            Ok(val) => val,
+            Err(_) => {
+                eprintln!("{}", msg);
+                process::exit(1);
+            }
+        }
+    }
+}
+
+/// Print a message (if provided) and exit the process.
+#[macro_export]
+macro_rules! die {
+    () => {
+        ::std::process::exit(1)
+    };
+    ($arg:expr) => {
+        $crate::Die::die_exit($arg)
+    };
+    ($code:expr; $msg:expr) => {
+        {
+            if $code == 0 {
+                println!("{}", $msg);
+            } else {
+                eprintln!("{}", $msg);
+            }
+            ::std::process::exit($code);
+        }
+    };
+}
+
 /// deps registers a task prerequisite.
 #[macro_export]
 macro_rules! deps {
@@ -33,9 +112,9 @@ macro_rules! deps {
             let mut has_run = false;
 
             {
-                let cache_lock = ::tinyrick::DEPENDENCY_CACHE.lock();
+                let cache_lock = $crate::DEPENDENCY_CACHE.lock();
                 has_run = match cache_lock {
-                    Err(e) => ::die::die!(1; e.to_string()),
+                    Err(e) => $crate::die!(1; e.to_string()),
                     Ok(cache) => cache.contains_key("$t"),
                 };
             }
@@ -43,10 +122,10 @@ macro_rules! deps {
             if !has_run {
                 $t();
 
-                let mut cache_lock = ::tinyrick::DEPENDENCY_CACHE.lock();
+                let mut cache_lock = $crate::DEPENDENCY_CACHE.lock();
 
                 match cache_lock {
-                    Err(e) => ::die::die!(1; e.to_string()),
+                    Err(e) => $crate::die!(1; e.to_string()),
                     Ok(mut cache) => cache.insert("$t", true),
                 };
             }

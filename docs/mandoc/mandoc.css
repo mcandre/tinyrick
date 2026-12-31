@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&display=swap');
+
+code,
+html,
+pre {
+    font-family: "Atkinson Hyperlegible Mono", "Courier New", monospace;
+}
+
+html {
+    background-color: #181818;
+    color: #767676;
+    line-height: 1.65;
+}
+
+body {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2em 4em;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 2em;
+    }
+}
+
+h1, h2, h3, h4, h1.Sh, h2.Ss {
+    color: #bcbcbc;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+}
+
+h1 a, h2 a, h3 a, h4 a,
+h1 a:hover, h2 a:hover, h3 a:hover, h4 a:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1 {
+    font-size: 1.5rem;
+    padding-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    padding-bottom: 0.35rem;
+}
+
+section.Sh > :not(h1.Sh):not(section.Ss) {
+    margin-left: 5ch;
+}
+
+section.Ss {
+    margin-left: 3ch;
+}
+
+section.Ss > :not(h2.Ss) {
+    margin-left: 2ch;
+}
+
+h1 a:hover::after,
+h2 a:hover::after,
+h3 a:hover::after,
+h4 a:hover::after,
+.header-anchor:hover::after {
+    content: "#";
+    color: #bcbcbc;
+    display: inline-block;
+    margin-left: 0.35em;
+    opacity: 0.7;
+    text-decoration: none;
+}
+
+.header-anchor,
+.header-anchor:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+:is(h1, h2, h3, h4, h5, h6)[id] .header-anchor,
+:is(h1, h2, h3, h4, h5, h6)[id] .header-anchor:hover {
+    text-decoration: none;
+}
+
+p {
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+a {
+    color: #949494;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+b, strong {
+    color: #bcbcbc;
+    font-weight: 700;
+}
+
+i {
+    color: #949494;
+    font-style: normal;
+    font-weight: 700;
+}
+
+ul, ol {
+    margin-top: 0.4rem;
+    margin-bottom: 0.8rem;
+    padding-left: 2ch;
+}
+
+dl {
+    margin: 0.5rem 0 1rem 0;
+}
+
+dt {
+    font-weight: 700;
+    color: #bcbcbc;
+    margin-top: 0.6rem;
+}
+
+dd {
+    margin-left: 5ch;
+    margin-top: 0.2rem;
+}
+
+tt, code {
+    font-size: 0.95em;
+    color: #767676;
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+}
+
+.Nm, .Fl, .Cm, .Ic, .Cd {
+    color: #bcbcbc;
+    font-weight: 700;
+}
+
+.Ar, .Lk, .Xr {
+    color: #a8a8a8;
+}
+
+.Lk,
+.Lk:hover {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.Lk[href] {
+    pointer-events: none;
+    cursor: text;
+}
+
+.Lk[href]::after {
+    content: ": " attr(href);
+    color: #bcbcbc;
+    font-weight: 700;
+    display: inline-block;
+    pointer-events: auto;
+    cursor: pointer;
+    background-image: linear-gradient(to right, #767676 0, #767676 1ch, #bcbcbc 1ch, #bcbcbc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.Lk[href]:hover::after {
+    text-decoration: none;
+    background-image:
+        linear-gradient(to right, #767676 0, #767676 1ch, #bcbcbc 1ch, #bcbcbc 100%),
+        linear-gradient(to right, transparent 0, transparent 2ch, #bcbcbc 2ch, #bcbcbc 100%);
+    background-size: 100% 100%, 100% 1px;
+    background-position: 0 0, 0 calc(100% - 0.15em);
+    background-repeat: no-repeat;
+    -webkit-background-clip: text, border-box;
+    background-clip: text, border-box;
+    -webkit-text-fill-color: transparent;
+}
+
+.Ar {
+    font-style: normal;
+}
+
+a.Xr,
+a.Xr:hover,
+.Xr a,
+.Xr a:hover {
+    text-decoration: none;
+}
+
+pre, .Bd.Li {
+    font-size: inherit;
+    line-height: 1.55;
+    color: #767676;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin-top: 0.65rem;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    tab-size: 4;
+}
+
+pre tt, pre code {
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    color: inherit;
+    font-size: inherit;
+}
+
+table.head, table.foot {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.5rem 0;
+}
+
+table.head tr, table.foot tr {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+}
+
+table.head td, table.foot td {
+    border: 0;
+    padding: 0.25rem 0;
+    color: #767676;
+    flex: 1;
+}
+
+table.head td.head-ltitle {
+    text-align: left;
+}
+
+table.head td.head-vol {
+    text-align: center;
+}
+
+table.head td.head-rtitle {
+    text-align: right;
+}
+
+table.foot td.foot-date {
+    text-align: center;
+    order: 2;
+}
+
+table.foot td.foot-os {
+    text-align: left;
+    order: 1;
+}
+
+table.foot tr::after {
+    content: "macOS 26";
+    flex: 1;
+    text-align: right;
+    order: 3;
+    padding: 0.25rem 0;
+    color: #767676;
+}
+
+table.Nm {
+    width: auto;
+    border-collapse: collapse;
+    margin: 0.25rem 0;
+}
+
+table.Nm td {
+    border: 0;
+    padding: 0 1ch 0 0;
+    vertical-align: baseline;
+    white-space: nowrap;
+    color: #767676;
+    font-weight: 400;
+}
+
+table.Nm td .Nm {
+    color: #bcbcbc;
+    font-weight: 700;
+}
+
+table:not(.head):not(.foot):not(.Nm) {
+    width: auto;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.2rem 0;
+}
+
+th, td {
+    border: 0;
+    padding: 0.45rem 0.85rem 0.45rem 0;
+    text-align: left;
+    vertical-align: top;
+}
+
+table.tbl tr[style*="border-bottom-style: double"],
+table.tbl tr[style*="border-bottom-style:double"] {
+    border-bottom-style: solid !important;
+    border-bottom-width: 2px !important;
+    border-bottom-color: #767676 !important;
+}
+
+table:not(.head):not(.foot):not(.Nm) thead tr:last-child th,
+table:not(.head):not(.foot):not(.Nm) thead tr:last-child td,
+table:not(.head):not(.foot):not(.Nm):not(:has(thead)) tr:first-child th,
+table:not(.head):not(.foot):not(.Nm):not(:has(thead)) tr:first-child td {
+    border-bottom: 2px solid #767676;
+}
+
+th {
+    background-color: transparent;
+    color: #bcbcbc;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #303030;
+    margin: 1.5rem 0;
+}

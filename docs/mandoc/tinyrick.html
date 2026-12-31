@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="mandoc.css" type="text/css" media="all"/>
+  <title>TINYRICK(1)</title>
+</head>
+<body>
+<table class="head">
+  <tr>
+    <td class="head-ltitle">TINYRICK(1)</td>
+    <td class="head-vol">General Commands Manual</td>
+    <td class="head-rtitle">TINYRICK(1)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp"><code class="Nm">tinyrick</code> &#x2014; <span class="Nd">Rust
+    task runner</span></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<table class="Nm">
+  <tr>
+    <td><code class="Nm">tinyrick</code></td>
+    <td>[OPTIONS] [&lt;task&gt; [&lt;task&gt; [...]]]</td>
+  </tr>
+</table>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp"><code class="Nm">tinyrick</code> runs Rust project dev tasks.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="OPTIONS"><a class="permalink" href="#OPTIONS">OPTIONS</a></h1>
+<p class="Pp"><code class="Fl">-b</code> <code class="Fl">--banner</code>
+    <var class="Ar">&lt;dir&gt;</var></p>
+<p class="Pp">Nest artifacts with a futher subdirectory
+    <var class="Ar">&lt;dir&gt;</var> label.</p>
+<p class="Pp"><code class="Fl">-h</code> <code class="Fl">--help</code></p>
+<p class="Pp">Show usage menu.</p>
+<p class="Pp"><code class="Fl">-l</code> <code class="Fl">--list</code></p>
+<p class="Pp">List available tasks.</p>
+<p class="Pp"><code class="Fl">-v</code> <code class="Fl">--version</code></p>
+<p class="Pp">Show version banner.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="FILES"><a class="permalink" href="#FILES">FILES</a></h1>
+<p class="Pp"><var class="Ar">tinyrick.rs</var></p>
+<p class="Pp">Task manifest.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ENVIRONMENT"><a class="permalink" href="#ENVIRONMENT">ENVIRONMENT</a></h1>
+<p class="Pp"><var class="Ar">VERBOSE</var></p>
+<p class="Pp">When present, enable additional logging.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXAMPLES"><a class="permalink" href="#EXAMPLES">EXAMPLES</a></h1>
+<p class="Pp"><code class="Nm">tinyrick</code> implements tasks as ordinary
+    <a class="Lk" href="https://rust-lang.org/">Rust</a> functions.</p>
+<section class="Ss">
+<h2 class="Ss" id="primal-scream.rs"><a class="permalink" href="#primal-scream.rs">primal-scream.rs</a></h2>
+<div class="Bd Li">
+<pre>fn main() {
+    println!(&quot;aAaAAAAAaaaaaAaaaaaa!&quot;);
+}</pre>
+</div>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="tinyrick.rs"><a class="permalink" href="#tinyrick.rs">tinyrick.rs</a></h2>
+<div class="Bd Li">
+<pre>use tinyrick::*;
+
+#[default_task]
+fn install() {
+    deps!(test);
+    exec!(&quot;cargo&quot;, &quot;install&quot;, &quot;--force&quot;, &quot;--path&quot;, &quot;.&quot;);
+}
+
+#[task]
+fn test() {
+    exec!(&quot;cargo&quot;, &quot;test&quot;);
+}
+
+fn main() {
+    run()
+}</pre>
+</div>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="Cargo.toml"><a class="permalink" href="#Cargo.toml">Cargo.toml</a></h2>
+<div class="Bd Li">
+<pre>[package]
+name = &quot;primal-scream&quot;
+edition = &quot;2024&quot;
+exclude = [ &quot;tinyrick.rs&quot; ]
+
+[dependencies]
+ctor = { version = &quot;0.6.2&quot;, optional = true }
+tinyrick = { version = &quot;0.0.31&quot;, optional = true }
+tinyrick_macros = { version = &quot;0.0.6&quot;, optional = true }
+tinyrick_models = { version = &quot;0.0.3&quot;, optional = true }
+
+[features]
+letmeout = [
+    &quot;ctor&quot;,
+    &quot;tinyrick&quot;,
+    &quot;tinyrick_macros&quot;,
+    &quot;tinyrick_models&quot;,
+]
+
+[[bin]]
+name = &quot;primal-scream&quot;
+path = &quot;src/primal-scream.rs&quot;
+
+[[bin]]
+name = &quot;tinyrick&quot;
+path = &quot;tinyrick.rs&quot;
+required-features = [&quot;letmeout&quot;]</pre>
+</div>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="Run"><a class="permalink" href="#Run">Run</a></h2>
+<div class="Bd Li">
+<pre>% tinyrick
+
+% VERBOSE=1 tinyrick
+info: running command: cargo build --quiet --bin tinyrick --features letmeout
+info: running command: target/debug/tinyrick
+info: running command: cargo test
+info: running command: cargo install --force --path .
+
+% tinyrick install test
+
+% tinyrick -l
+Default Task: install
+
+Tasks:
+ * install
+ * test
+
+% primal-scream
+aAaAAAAAaaaaaAaaaaaa!</pre>
+</div>
+</section>
+<section class="Ss">
+<h2 class="Ss" id="Debrief"><a class="permalink" href="#Debrief">Debrief</a></h2>
+<ul class="Bl-bullet">
+  <li>We declare a default task <var class="Ar">install</var> that depends on
+      another task <var class="Ar">test</var> .</li>
+  <li>We register tinyrick resources with cargo.</li>
+  <li>We run the default task implicitly with <code class="Nm">tinyrick</code>
+    .</li>
+  <li>We run tasks explicitly by name.</li>
+  <li>We list available tasks.</li>
+  <li>We scream!</li>
+</ul>
+</section>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="EXIT_STATUS"><a class="permalink" href="#EXIT_STATUS">EXIT
+  STATUS</a></h1>
+<p class="Pp"><a class="Xr">style(9)</a></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="BUGS"><a class="permalink" href="#BUGS">BUGS</a></h1>
+<p class="Pp"><a class="Lk" href="https://github.com/mcandre/tinyrick/issues">GitHub
+    Issues</a></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="AUTHORS"><a class="permalink" href="#AUTHORS">AUTHORS</a></h1>
+<p class="Pp">Andrew Pennebaker &lt;n4jm4@pm.me&gt;</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="WWW"><a class="permalink" href="#WWW">WWW</a></h1>
+<p class="Pp"><a class="Lk" href="https://mcandre.github.io/tinyrick/">Homepage</a></p>
+<p class="Pp"><a class="Lk" href="https://crates.io/crates/tinyrick">Crate</a></p>
+<p class="Pp"><a class="Lk" href="https://docs.rs/tinyrick/latest/tinyrick/">API
+    Docs</a></p>
+<p class="Pp"><a class="Lk" href="https://crates.io/crates/tinyrick_extras">tinyrick_extras</a></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><a class="Xr">cargo(1)</a>, <a class="Xr">make(1)</a>,
+    <a class="Xr">rustc(1)</a></p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">December 31, 2026</td>
+    <td class="foot-os">macOS 26</td>
+  </tr>
+</table>
+</body>
+</html>

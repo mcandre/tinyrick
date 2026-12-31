@@ -7,6 +7,7 @@ For advanced operations, such as linting, we further supplement with some softwa
 # PREREQUISITES
 
 * [make](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/make.html)
+* [mandoc](https://mandoc.bsd.lv/)
 * [Rust](https://www.rust-lang.org/en-US/)
 * Provision additional dev tools with `make -f install.mk`
 
@@ -26,6 +27,12 @@ We automate engineering tasks.
 
 ```sh
 make
+```
+
+## Mandoc
+
+```sh
+make mandoc
 ```
 
 ## Install

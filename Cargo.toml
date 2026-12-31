@@ -1,6 +1,6 @@
 [package]
 name = "tinyrick"
-description = "a freeform Rust build system"
+description = "Rust task runner"
 version = "0.0.30"
 edition = "2024"
 authors = ["Andrew Pennebaker <n4jm4@pm.me>"]
@@ -19,7 +19,6 @@ exclude = [
 
 [dependencies]
 ctor = "1.0.13"
-die = "0.2.0"
 getopts = "0.2.24"
 proc-macro2 = "1.0.107"
 quote = "1.0.42"
