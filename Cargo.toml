@@ -14,6 +14,7 @@ exclude = [
     ".github",
     ".rubberstamp",
     ".tool-versions",
+    "docs",
     "example",
     "makefile",
 ]
